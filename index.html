@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>משחקי המגשים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff7ec;--ink:#2a1630;--soft:#fff;--line:#f0dcc8;--acc:#ff3d7f}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1420;--ink:#fbeffd;--soft:#2b2131;--line:#3d3045}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.stripes{display:flex;height:12px}.stripes i{flex:1}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:clamp(34px,10vw,50px);line-height:1.05;margin:12px 0 6px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,7vw,30px);line-height:1.15;margin:8px 0 12px;font-weight:800;text-wrap:balance}
+.sub{margin:0 0 18px;opacity:.85}
+.card{background:var(--soft);border:2px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input[type=text],input[type=tel]{width:100%;font-size:22px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);text-align:center;font-weight:600}
+.field+.field{margin-top:14px}
+.big{display:block;width:100%;min-height:58px;border:0;border-radius:18px;background:var(--acc);color:#fff;font-size:21px;font-weight:800;box-shadow:0 5px 0 #b8195a;margin-top:14px}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #b8195a}
+.big.alt{background:#8a3fd1;box-shadow:0 5px 0 #5a2290}
+.big.alt2{background:#ff8a1f;box-shadow:0 5px 0 #b85a00}
+.big:disabled{opacity:.5}
+.ghost{min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--soft);font-weight:600;padding:6px 14px}
+.err{color:#e0004d;font-weight:600;min-height:1.4em;margin:8px 0 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:600;margin-bottom:6px}
+.code{font-size:clamp(56px,20vw,90px);font-weight:800;letter-spacing:.08em;line-height:1;text-align:center;color:var(--acc);direction:ltr}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border-radius:99px;padding:4px 14px;font-weight:600;color:#fff;font-size:16px}
+.chip.s{padding:1px 10px;font-size:14px}
+.badge{display:inline-block;border-radius:99px;padding:3px 14px;font-weight:800;font-size:15px;background:#ffd23f;color:#2a1630}
+.timer{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 12px}
+.timer i{display:block;height:100%;background:linear-gradient(90deg,#e8243c,#ffd23f,#2fb35a);transform-origin:right;width:100%}
+.q{font-size:clamp(23px,6.5vw,30px);font-weight:800;line-height:1.2;margin:6px 0 14px;text-wrap:balance}
+.ans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.ans button{min-height:88px;border:0;border-radius:20px;color:#fff;font-size:20px;font-weight:800;padding:10px;box-shadow:0 5px 0 rgba(0,0,0,.25);line-height:1.15}
+.ans.names button{min-height:60px;font-size:18px}
+.ans button.pick{outline:5px solid var(--ink);outline-offset:3px}
+.ans.locked button:not(.pick){opacity:.3}
+.wait{text-align:center;margin-top:16px;font-weight:600}
+.opt{border-radius:18px;padding:10px 14px;margin-bottom:10px;color:#fff;position:relative;overflow:hidden}
+.opt .bar{position:absolute;inset:0;background:rgba(255,255,255,.22);transform-origin:right}
+.opt .in{position:relative;display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:19px}
+.opt .who{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opt .who span{background:rgba(255,255,255,.9);color:#2a1630;border-radius:99px;padding:0 10px;font-size:14px;font-weight:600}
+.opt.no{opacity:.55}
+.me{font-size:28px;font-weight:800;text-align:center;margin:6px 0 12px}
+.lb{list-style:none;margin:0;padding:0}
+.lb li{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:var(--soft);border:2px solid var(--line);margin-bottom:8px;font-weight:600}
+.lb li.mine{border-color:var(--acc)}
+.lb b{font-variant-numeric:tabular-nums}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:14px 0}
+.pod div{flex:1;max-width:150px;text-align:center;font-weight:800}
+.pod .col{border-radius:14px 14px 0 0;color:#fff;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-size:30px}
+.secret{border:0;width:100%;border-radius:24px;padding:22px 18px;color:#fff;text-align:center;min-height:150px;background:#2a1630}
+.secret .w{display:block;font-size:clamp(32px,10vw,46px);font-weight:800;line-height:1.1}
+.clue{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:var(--soft);border:2px solid var(--line);margin-bottom:8px}
+.clue b{font-size:20px}
+.small{font-size:14px;opacity:.75}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.conn{position:fixed;bottom:8px;inset-inline-start:8px;font-size:13px;background:#e8243c;color:#fff;border-radius:99px;padding:2px 10px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .3s ease-out}@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<div class="stripes"><i style="background:#e8243c"></i><i style="background:#ff8a1f"></i><i style="background:#ffd23f"></i><i style="background:#2fb35a"></i><i style="background:#2b7de9"></i><i style="background:#8a3fd1"></i><i style="background:#ff6fae"></i><i style="background:#8a5a3b"></i></div>
+<main class="wrap" id="app"><h1>משחקי המגשים</h1><p class="sub">מתחברת...</p></main>
+<div class="conn" id="conn" hidden>אין חיבור לאינטרנט</div>
+
+<script type="module">
+const DB_URL='https://magashim-game-default-rtdb.firebaseio.com';
+const COLORS=['#e8243c','#2b7de9','#e9a400','#2fb35a','#8a3fd1','#ff4f9e','#ff8a1f','#8a5a3b','#0f9aa8','#5b6bd6'];
+const DUR=20000;
+/* question bank. t = trivia (first option right), m = majority wins, w = vote for a girl in the room */
+const BANK=[
+ ['t','איזה צבע מקבלים מכחול + צהוב?',['ירוק','כתום','סגול','חום']],
+ ['t','איזה צבע היה לגזר לפני מאות שנים?',['סגול','כחול','ורוד','שחור']],
+ ['t','איזה פרי מחזיק את הזרעים שלו מבחוץ?',['תות','ענב','אבטיח','תפוח']],
+ ['t','למה פלמינגו ורודים?',['בגלל מה שהם אוכלים','ככה הם נולדים','בגלל השמש','הם צובעים את עצמם']],
+ ['t','לאיזה כיוון בננות גדלות על העץ?',['כלפי מעלה','כלפי מטה','הצידה','ישר קדימה']],
+ ['t','התות הוא קרוב משפחה של איזה פרח?',['ורד','חמנייה','צבעוני','שושן']],
+ ['t','איזה מאכל כמעט לא מתקלקל אף פעם?',['דבש','חלב','לחם','בננה']],
+ ['t','במה יש הכי הרבה מים?',['מלפפון','לחם','בננה','תפוח אדמה']],
+ ['t','איזה תבלין צובע אורז בצהוב?',['כורכום','פפריקה','קינמון','פלפל שחור']],
+ ['t','ארטישוק הוא בעצם...',['פרח','שורש','עלה','פרי']],
+ ['t','מה הצבע של פיסטוק בתוך הקליפה?',['ירוק','לבן','צהוב','ורוד']],
+ ['t','ממה מגיע הוניל?',['תרמיל של סחלב','עץ','פולי קקאו','חלב']],
+ ['t','למה בוכים כשחותכים בצל?',['משתחרר ממנו גז','הוא חריף','יש בו מיץ חמוץ','בגלל הריח']],
+ ['t','כמה מים יש בערך באבטיח?',['92%','50%','70%','100%']],
+ ['t','מאיזו מדינה הגיע הסושי?',['יפן','סין','תאילנד','קוריאה']],
+ ['m','מאכל אחד לכל החיים על אי בודד:',['פיצה','סושי','פסטה','שניצל']],
+ ['m','איזה טעם גלידה?',['שוקולד','וניל','תות','פיסטוק']],
+ ['m','מה עדיף?',['מתוק','מלוח','חמוץ','חריף']],
+ ['m','על פיצה הכי טעים...',['זיתים','תירס','פטריות','רק גבינה']],
+ ['m','מה הכי מגעיל?',['חציל','פטריות','זיתים','כרובית']],
+ ['m','איך הבננה הכי טעימה?',['ירוקה','צהובה','עם נקודות','חומה לגמרי']],
+ ['m','איפה הכי טעים קטשופ?',['צ׳יפס','פסטה','שניצל','בשום מקום!']],
+ ['m','ממתק אחד לכל החיים:',['סוכריות גומי','מרשמלו','לקקן','שוקולד']],
+ ['m','איזה מגש הערב הכי צבעוני לדעתך?',['אדום','ירוק','צהוב','סגול']],
+ ['m','פופקורן:',['מלוח','מתוק','חמאה','קרמל']],
+ ['m','לאן יוצאים לאכול?',['איטלקית','סושי','המבורגר','מקסיקנית']],
+ ['w','מי הכי סביר שתפתח מסעדה?'],
+ ['w','מי הכי סביר שתטעם הכול לפני שמגישים?'],
+ ['w','מי הכי סביר שתצלם את האוכל לפני שאוכלים?'],
+ ['w','מי הכי סביר שתשרוף את הפסטה?'],
+ ['w','מי הכי סביר שתהיה שפית מפורסמת בטלוויזיה?'],
+ ['w','מי הכי סביר שתשכח את המגש בבית?'],
+ ['w','מי הכי סביר שתאכל קינוח לפני האוכל?'],
+ ['t','איזה צבע מקבלים מאדום + צהוב?',['כתום','ירוק','סגול','חום']],
+ ['t','איזה צבע מקבלים מכחול + אדום?',['סגול','ירוק','כתום','צהוב']],
+ ['t','איזה צבע מקבלים מאדום + לבן?',['ורוד','כתום','סגול','בורדו']],
+ ['t','איזה צבע מקבלים משחור + לבן?',['אפור','חום','כחול','סגול']],
+ ['t','כמה צבעים מונים בדרך כלל בקשת?',['7','5','6','10']],
+ ['t','ממה מכינים פופקורן?',['תירס','אורז','חיטה','תפוח אדמה']],
+ ['t','ממה עשוי גוואקמולי?',['אבוקדו','קיווי','אפונה','מלפפון']],
+ ['t','ממה מכינים שוקולד?',['פולי קקאו','פולי קפה','אגוזים','תמרים']],
+ ['t','מי מכינה דבש?',['דבורים','פרפרים','נמלים','צרעות']],
+ ['t','ממה עשוי חומוס?',['גרגרי חומוס','עדשים','שעועית','אפונה']],
+ ['t','מאיזו מדינה הגיעה הפיצה?',['איטליה','ארצות הברית','צרפת','יוון']],
+ ['t','עגבנייה היא בעצם...',['פרי','ירק','שורש','תבלין']],
+ ['t','אבוקדו הוא בעצם...',['פרי','ירק','אגוז','קטניה']],
+ ['t','מה הצבע של הקליפה של קיווי?',['חום','ירוק','צהוב','סגול']],
+ ['t','איזה ירק נראה כמו עץ קטן?',['ברוקולי','חסה','גזר','קישוא']],
+ ['t','מה הטעם של במבה?',['חמאת בוטנים','גבינה','שוקולד','תירס מתוק']],
+ ['t','איזה פרי נקרא גם "פרי הדרקון"?',['פיטאיה','ליצ׳י','קרמבולה','פסיפלורה']],
+ ['t','ממה מכינים פירה?',['תפוח אדמה','בטטה','דלעת','אורז']],
+ ['t','ממה עושים טחינה?',['שומשום','בוטנים','חומוס','שקדים']],
+ ['t','ממה מכינים צימוקים?',['ענבים','שזיפים','תמרים','תאנים']],
+ ['t','ממה מכינים פרונים?',['שזיפים','ענבים','תאנים','תפוחים']],
+ ['t','מאיזו מדינה מגיע הטאקו?',['מקסיקו','ספרד','ברזיל','איטליה']],
+ ['t','באגט הוא לחם מפורסם של...',['צרפת','איטליה','גרמניה','יוון']],
+ ['t','ממה מכינים קטשופ?',['עגבניות','פלפלים','תותים','גזר']],
+ ['t','קשיו הוא סוג של...',['אגוז','פרי הדר','ירק','תבלין']],
+ ['t','כמה רגליים יש לשרימפס?',['10','6','8','4']],
+ ['t','מה מהבאים גדל מתחת לאדמה?',['גזר','עגבנייה','מלפפון','תפוח']],
+ ['t','איזה מהם הוא פרי הדר?',['תפוז','תפוח','אגס','ענב']],
+ ['t','שמן זית עשוי מ...',['זיתים','חמניות','תירס','אגוזים']],
+ ['t','איזה פרי גדל על עץ דקל?',['תמר','תפוח','אגס','ענב']],
+ ['t','מה יש בתוך קוקוס צעיר?',['מים','אוויר','חול','שוקולד']],
+ ['t','מה המאכל העיקרי של פנדות?',['במבוק','בננות','דגים','עלי תות']],
+ ['t','מאיזה חלב מכינים בעיקר גבינת פטה?',['כבשה','פרה','גמל','סוס']],
+ ['t','ממה מכינים הכי הרבה מהסוכר הלבן?',['קנה סוכר','דבש','תירס','חלב']],
+ ['t','באיזה פרי יש יותר ויטמין C מבתפוז?',['קיווי','בננה','תפוח','ענבים']],
+ ['t','איזה ירק מגיע באדום, צהוב, כתום וירוק?',['פלפל','מלפפון','חציל','תירס']],
+ ['t','לפיצה מרגריטה יש את צבעי הדגל של...',['איטליה','צרפת','ספרד','מקסיקו']],
+ ['t','מאיזה צבע נהיית בננה כשהיא בשלה מדי?',['חום','כחול','לבן','ורוד']],
+ ['t','איזה טעם יש לוואסאבי, הממרח הירוק שליד הסושי?',['חריף','מתוק','חמוץ','בלי טעם']],
+ ['t','מה גורם לגרעין תירס להתפוצץ לפופקורן?',['מים בתוכו שמתחממים','אוויר שמכניסים','שמן שבפנים','סוכר']],
+ ['t','איזה מאכל יפני עטוף לפעמים באצה?',['סושי','ראמן','טמפורה','מיסו']],
+ ['t','איפה גדל אורז?',['בשדות מוצפים במים','על עצים','מתחת לאדמה','במדבר']],
+ ['t','מה הפרי הכי גדול שגדל על עצים?',['ג׳קפרוט','אבטיח','אננס','קוקוס']],
+ ['t','איפה גדל אננס?',['על צמח נמוך באדמה','על עץ גבוה','מתחת לאדמה','במים']],
+ ['t','כמה זמן בערך לוקח לאננס לגדול?',['שנה וחצי עד שנתיים','שבוע','חודש','10 שנים']],
+ ['m','אם היית פרי, היית...',['תות','בננה','אבטיח','אננס']],
+ ['m','איזו עוגה?',['שוקולד','גבינה','גזר','ביסקוויטים']],
+ ['m','חומוס הכי טעים עם...',['פיתה','צ׳יפס','ביצה קשה','פלאפל']],
+ ['m','ארוחת בוקר מושלמת:',['פנקייק','שקשוקה','דגני בוקר','טוסט']],
+ ['m','ביצה הכי טעימה:',['ביצת עין','מקושקשת','קשה','רכה']],
+ ['m','מה שותים?',['לימונדה','שוקו','מיץ ענבים','מים']],
+ ['m','דגני בוקר: מה שמים קודם?',['קודם דגנים','קודם חלב']],
+ ['m','פיצה: אוכלות את הקצוות?',['כן, הכי טעים','לא, משאירה']],
+ ['m','איזה צבע הכי יפה?',['ורוד','סגול','תכלת','ירוק']],
+ ['m','מה הכי כיף לאכול בידיים?',['פיצה','המבורגר','טאקו','תירס']],
+ ['m','איזה מאכל הכי מסריח?',['גבינה כחולה','שום','טונה','כרוב']],
+ ['m','מה מכינים בקייטנת בישול?',['עוגיות','פיצה','סושי','סלט פירות']],
+ ['m','מה הכי טוב בקולנוע?',['פופקורן','נאצ׳וס','שוקולד','סוכריות']],
+ ['m','פסטה עם...',['רוטב עגבניות','רוטב שמנת','פסטו','חמאה וגבינה']],
+ ['m','איזה פרי הכי טעים בקיץ?',['אבטיח','מנגו','ענבים','אפרסק']],
+ ['m','שניצל עם...',['פירה','צ׳יפס','אורז','בפיתה']],
+ ['m','איזה חטיף מלוח?',['במבה','ביסלי גריל','ביסלי בצל','דוריטוס']],
+ ['m','מה הכי טוב בחורף?',['מרק','שוקו חם','פשטידה','קרפ']],
+ ['m','סושי:',['עם דג','צמחוני','מטוגן','לא אוהבת סושי']],
+ ['m','איזה קינוח?',['גלידה','עוגה','פנקייק','מוס שוקולד']],
+ ['m','איזה שוקולד?',['חלב','מריר','לבן','עם אגוזים']],
+ ['m','הכי מעצבן באוכל...',['כשהוא קר','כשהוא חריף מדי','כשהוא נגמר','כשמישהי לוקחת ביס']],
+ ['m','מה לוקחים לפיקניק?',['כריכים','פירות','חטיפים','עוגיות']],
+ ['m','איזה מגש להביא לערב הבא?',['פירות','ממתקים','ירקות','כריכים קטנים']],
+ ['m','אורז או פסטה?',['אורז','פסטה']],
+ ['m','צ׳יפס או פופקורן?',['צ׳יפס','פופקורן']],
+ ['m','בננה או תפוח?',['בננה','תפוח']],
+ ['m','איך הכי טעים תפוח אדמה?',['צ׳יפס','פירה','בתנור','לביבות']],
+ ['m','איזה קרטיב?',['לימון','ענבים','תות','אבטיח']],
+ ['m','איך אוכלות אוראו?',['מפרקות','טובלות בחלב','בביס אחד','רק את הקרם']],
+ ['m','מה הכי קשה לוותר עליו?',['שוקולד','פיצה','צ׳יפס','גלידה']],
+ ['m','אוכל של סבתא הכי טעים:',['קציצות','עוף בתנור','עוגה','מרק עוף']],
+ ['m','איזה שילוב מוזר את מוכנה לנסות?',['צ׳יפס עם גלידה','תפוח עם מלח','מלפפון עם סוכר','במבה עם שוקו']],
+ ['m','פיצה עם אננס?',['כן, ברור!','בחיים לא']],
+ ['m','כמה משולשי פיצה את אוכלת?',['1','2','3','4 ומעלה']],
+ ['m','מה לוקחים בבר מיצים?',['תפוזים','גזר','לימונדה','שייק פירות']],
+ ['m','פנקייק עם...',['סירופ מייפל','שוקולד','פירות','אבקת סוכר']],
+ ['m','במטבח את בדרך כלל...',['מבשלת','אופה','טועמת','שוטפת כלים']],
+ ['m','מה אוכלים בהפסקה?',['פרי','כריך','חטיף','כלום']],
+ ['m','מה הכי כיף בערב מגשים?',['האוכל','הבנות','המשחקים','הצילומים']],
+ ['w','מי הכי סביר שתאכל את כל המגש לבד?'],
+ ['w','מי הכי סביר שתנסה כל מאכל מוזר?'],
+ ['w','מי הכי סביר שתכין עוגה בשלוש בלילה?'],
+ ['w','מי הכי סביר שתזמין פיצה כל יום?'],
+ ['w','מי הכי סביר שתוציא את הבצל מהסלט?'],
+ ['w','מי הכי סביר שתפתח ערוץ בישול ביוטיוב?'],
+ ['w','מי הכי סביר שתאכל גלידה באמצע החורף?'],
+ ['w','מי הכי סביר שתשכח עוגה בתנור?'],
+ ['w','מי הכי סביר שתתחלק בממתקים שלה עם כולן?'],
+ ['w','מי הכי סביר שתזכור מתכונים בעל פה?'],
+ ['w','מי הכי סביר שתנצח בתחרות אכילת פיצה?'],
+ ['w','מי הכי סביר שתמציא מתכון חדש?'],
+ ['w','מי הכי סביר שתגיע עם המגש הכי יפה?'],
+ ['w','מי הכי סביר שתהיה ראשונה בתור לקינוח?'],
+ ['w','מי הכי סביר שתטוס לחו״ל רק בשביל האוכל?'],
+ ['w','מי הכי סביר שתתחיל לצחוק באמצע ארוחה ולא תוכל להפסיק?'],
+ ['w','מי הכי סביר שתאכל רק קינוחים לארוחת ערב?'],
+ ['w','מי הכי סביר שתכתוב ספר מתכונים?'],
+ ['w','מי הכי סביר שתפעיל את גלאי העשן כשהיא מבשלת?'],
+ ['w','מי הכי סביר שתעבוד בגלידרייה?'],
+ ['w','מי הכי סביר שתנחש מה יש באוכל רק מהריח?'],
+ ['w','מי הכי סביר שתאכל עם צ׳ופסטיקס הכי טוב?'],
+ ['w','מי הכי סביר שתחביא ממתקים בחדר?'],
+];
+const FOODS=[['אדום',['תות','עגבנייה','אבטיח','דובדבן','רימון','פטל']],['כתום',['גזר','תפוז','דלעת','מנגו','משמש','בטטה']],['צהוב',['בננה','לימון','תירס','אננס','חביתה','צ׳יפס']],['ירוק',['מלפפון','אבוקדו','קיווי','ברוקולי','אפונה','חסה']],['סגול',['חציל','שזיף','אוכמניות','כרוב סגול','ענבים','סלק']],['ורוד',['צמר גפן מתוק','גלידת תות','מרשמלו','סלמון','פיטאיה','מילקשייק']],['חום',['שוקולד','תמר','קפה','עוגיות','קקאו','אגוזים']],['לבן',['אורז','כרובית','קוקוס','חלב','פיתה','שום']]];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s||'').trim().replace(/\s+/g,' ').replace(/[׳']/g,'').toLowerCase();
+const app=$('#app');
+
+/* ---------- database adapter: Firebase, or a local mock with ?mock for testing ---------- */
+let D;
+async function initDB(){
+  if(location.search.includes('mock')){
+    const load=()=>{try{return JSON.parse(localStorage.getItem('mockdb')||'{}')}catch(e){return{}}};
+    const subs=[];const at=(t,p)=>p.split('/').filter(Boolean).reduce((o,k)=>o==null?undefined:o[k],t);
+    const setAt=(t,p,v)=>{const ks=p.split('/').filter(Boolean);let o=t;ks.slice(0,-1).forEach(k=>{if(typeof o[k]!=='object'||o[k]===null)o[k]={};o=o[k]});if(v===null||v===undefined)delete o[ks.at(-1)];else o[ks.at(-1)]=JSON.parse(JSON.stringify(v))};
+    const fire=()=>{const t=load();subs.forEach(s=>s.cb(at(t,s.p)??null))};
+    addEventListener('storage',e=>{if(e.key==='mockdb')fire()});
+    const save=t=>{localStorage.setItem('mockdb',JSON.stringify(t));setTimeout(fire,0)};
+    D={sub(p,cb){const s={p,cb};subs.push(s);setTimeout(()=>cb(at(load(),p)??null),0);return()=>subs.splice(subs.indexOf(s),1)},
+       put(p,v){const t=load();setAt(t,p,v);save(t)},
+       patch(p,o){const t=load();for(const k in o)setAt(t,p+'/'+k,o[k]);save(t)},
+       get:async p=>at(load(),p)??null,now:()=>Date.now()};
+    return;
+  }
+  const V='10.12.2';
+  const {initializeApp}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+  const F=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-database.js`);
+  const db=F.getDatabase(initializeApp({databaseURL:DB_URL,projectId:'magashim-game'}));
+  let off=0;F.onValue(F.ref(db,'.info/serverTimeOffset'),s=>off=s.val()||0);
+  F.onValue(F.ref(db,'.info/connected'),s=>{$('#conn').hidden=!!s.val()});
+  D={sub:(p,cb)=>F.onValue(F.ref(db,p),s=>cb(s.val())),
+     put:(p,v)=>F.set(F.ref(db,p),v),
+     patch:(p,o)=>F.update(F.ref(db,p),o),
+     get:async p=>(await F.get(F.ref(db,p))).val(),
+     now:()=>Date.now()+off};
+}
+
+/* ---------- session ---------- */
+let code=null,me=null,room=null,unsub=null,peek=false,hostTick=0;
+const ST=()=>location.search.includes('mock')?sessionStorage:localStorage;
+const ls={get(k){try{return JSON.parse(ST().getItem(k))}catch(e){return null}},set(k,v){try{ST().setItem(k,JSON.stringify(v))}catch(e){}}};
+const R=p=>`rooms/${code}`+(p?'/'+p:'');
+const players=()=>Object.entries(room?.players||{}).map(([id,p])=>({id,...p}));
+const isHost=()=>room&&room.host===me;
+const nameOf=id=>room?.players?.[id]?.name||'?';
+const colorOf=id=>{const ids=Object.keys(room?.players||{}).sort();return COLORS[Math.max(0,ids.indexOf(id))%COLORS.length]};
+
+function home(msg){
+  if(unsub){unsub();unsub=null}code=null;room=null;
+  const last=ls.get('mg-last')||{};
+  app.innerHTML=`<h1>משחקי המגשים</h1>
+  <p class="sub">טריוויה ומשחק מתחזה, כל אחת מהטלפון שלה, וכולן רואות מה כל אחת בחרה.</p>
+  <div class="card">
+    <div class="field"><label for="nm">השם שלך</label><input type="text" id="nm" maxlength="12" autocomplete="off" value="${esc(last.name||'')}"></div>
+    <div class="field"><label for="cd">קוד החדר</label><input type="tel" id="cd" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="4 ספרות" value="${esc(last.code||'')}"></div>
+    <p class="err" id="err">${esc(msg||'')}</p>
+    <button class="big" id="join">הצטרפות למשחק</button>
+  </div>
+  <div class="card"><label>את המארחת?</label><p class="small" style="margin:0">פותחים חדר חדש, ומי שמקבלת את הקוד יכולה להצטרף.</p>
+  <button class="big alt" id="create">פתיחת חדר חדש</button></div>`;
+  const name=()=>{const n=$('#nm').value.trim();if(!n){$('#err').textContent='צריך לכתוב שם';$('#nm').focus()}return n};
+  $('#join').onclick=async()=>{const n=name();if(!n)return;const c=$('#cd').value.trim();
+    if(!/^\d{4}$/.test(c)){$('#err').textContent='הקוד הוא 4 ספרות';return}
+    $('#join').disabled=true;const h=await D.get(`rooms/${c}/host`);$('#join').disabled=false;
+    if(!h){$('#err').textContent='אין חדר עם הקוד הזה. בדקי עם המארחת.';return}
+    enter(c,n)};
+  $('#create').onclick=async()=>{const n=name();if(!n)return;$('#create').disabled=true;
+    let c;for(let k=0;k<20;k++){c=String(1000+Math.floor(Math.random()*9000));if(!(await D.get(`rooms/${c}/host`)))break}
+    const id=newId();ls.set('mg-'+c,{id,name:n});
+    await D.put(`rooms/${c}`,{host:id,phase:'lobby',created:D.now(),players:{[id]:{name:n,score:0}}});
+    enter(c,n)};
+}
+const newId=()=>'p'+Math.random().toString(36).slice(2,10);
+async function enter(c,n){
+  code=c;const saved=ls.get('mg-'+c);me=saved?.id||newId();ls.set('mg-'+c,{id:me,name:n});ls.set('mg-last',{code:c,name:n});
+  const cur=await D.get(R('players/'+me));
+  if(!cur)await D.put(R('players/'+me),{name:n,score:0});else if(cur.name!==n)await D.put(R('players/'+me+'/name'),n);
+  unsub=D.sub(R(),v=>{if(!v){home('החדר נסגר');return}room=v;render()});
+}
+
+/* ---------- host actions ---------- */
+function buildQuiz(){
+  const n=players().length,pat='tmwtmtwmtmwt'.split('').map(t=>t==='w'&&n<3?'m':t);
+  let used=new Set(room.used||[]);const out=[];
+  for(const t of ['t','m','w']){
+    const need=pat.filter(x=>x===t).length;if(!need)continue;
+    const all=BANK.map((q,i)=>[q,i]).filter(([q])=>q[0]===t).map(x=>x[1]);
+    let free=all.filter(i=>!used.has(i));
+    if(free.length<need){all.forEach(i=>used.delete(i));free=all}
+    out.push([t,shuffle(free).slice(0,need)]);
+  }
+  const pools=Object.fromEntries(out),qs=pat.map(t=>pools[t].pop());
+  qs.forEach(i=>used.add(i));return{qs,used:[...used]};
+}
+function startQuiz(){const {qs,used}=buildQuiz();D.patch(R(),{mode:'quiz',qs,used,spy:null});startQ(0,qs)}
+function startQ(i,qs){
+  const b=BANK[(qs||room.qs)[i]];let q;
+  if(b[0]==='w'){const ps=shuffle(players());q={type:'w',text:b[1],opts:ps.map(p=>p.name),ids:ps.map(p=>p.id)}}
+  else{const o=shuffle(b[2]);q={type:b[0],text:b[1],opts:o,right:b[0]==='t'?o.indexOf(b[2][0]):-1}}
+  q.endsAt=D.now()+DUR;
+  D.patch(R(),{phase:'q',i,q,ans:null,res:null});
+}
+function reveal(){
+  if(room.phase!=='q')return;
+  const q=room.q,ans=room.ans||{},counts=q.opts.map(()=>0);
+  for(const id in ans)if(ans[id].a>=0&&ans[id].a<counts.length)counts[ans[id].a]++;
+  const max=Math.max(0,...counts),pts={},up={};
+  for(const id in ans){const a=ans[id].a;let p=0;
+    if(q.type==='t'){if(a===q.right)p=500+Math.round(500*Math.max(0,Math.min(1,(q.endsAt-ans[id].at)/DUR)))}
+    else if(max>0&&counts[a]===max)p=500;
+    pts[id]=p;if(p&&room.players[id])up[`players/${id}/score`]=(room.players[id].score||0)+p}
+  D.patch(R(),{...up,phase:'reveal',res:{counts,max,pts}});
+}
+function nextQ(){const i=room.i+1;if(i<room.qs.length)startQ(i);else D.patch(R(),{phase:'end'})}
+function toLobby(reset){const up={phase:'lobby',q:null,ans:null,res:null,spy:null};if(reset)players().forEach(p=>up[`players/${p.id}/score`]=0);D.patch(R(),up)}
+function startSpy(){
+  const ps=players(),all=FOODS.flatMap(([c,l])=>l.map(f=>c+'|'+f));let uf=room.usedFoods||[];
+  let free=all.filter(x=>!uf.includes(x));if(!free.length){uf=[];free=all}
+  const [color,food]=rand(free).split('|');
+  D.patch(R(),{mode:'spy',phase:'clue',q:null,ans:null,res:null,usedFoods:[...uf,color+'|'+food],spy:{food,color,imp:rand(ps).id,n:(room.spy?.n||0)+1}});
+}
+function spyResult(){
+  if(room.phase!=='vote')return;
+  const s=room.spy,votes=s.votes||{},tally={};
+  for(const v in votes)tally[votes[v]]=(tally[votes[v]]||0)+1;
+  const max=Math.max(0,...Object.values(tally)),tops=Object.keys(tally).filter(k=>tally[k]===max);
+  const caught=tops.length===1&&tops[0]===s.imp,up={};
+  const add=(id,p)=>{if(room.players[id])up[`players/${id}/score`]=(up[`players/${id}/score`]??(room.players[id].score||0))+p};
+  if(caught){for(const v in votes)if(votes[v]===s.imp)add(v,300)}else add(s.imp,500);
+  D.patch(R(),{...up,phase:'sres','spy/caught':caught,'spy/tally':tally});
+}
+function hostLoop(){
+  clearInterval(hostTick);
+  hostTick=setInterval(()=>{
+    if(!room||!isHost())return;
+    const n=players().length;
+    if(room.phase==='q'){const a=Object.keys(room.ans||{}).length;if(D.now()>=room.q.endsAt||a>=n)reveal()}
+    if(room.phase==='clue'&&Object.keys(room.spy?.clues||{}).length>=n)D.patch(R(),{phase:'vote'});
+    if(room.phase==='vote'&&Object.keys(room.spy?.votes||{}).length>=n)spyResult();
+    if(room.phase==='sres'&&room.spy?.guess!=null&&room.spy.guessOk==null){
+      const ok=norm(room.spy.guess)===norm(room.spy.food),up={'spy/guessOk':ok};
+      if(ok&&room.players[room.spy.imp])up[`players/${room.spy.imp}/score`]=(room.players[room.spy.imp].score||0)+300;
+      D.patch(R(),up)}
+  },400);
+}
+hostLoop();
+
+/* ---------- render ---------- */
+let raf=0;
+function header(){
+  return `<div class="top"><span>חדר <b style="direction:ltr;display:inline-block">${esc(code)}</b> · ${esc(nameOf(me))}${isHost()?' (מארחת)':''}</span>
+  <span><b>${room.players?.[me]?.score||0}</b> נק׳ <button class="ghost" id="leave" style="min-height:36px;padding:2px 10px;margin-inline-start:6px">יציאה</button></span></div>`;
+}
+function board(limit){
+  const ps=players().sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,limit||99);
+  return `<ol class="lb">${ps.map((p,i)=>`<li class="${p.id===me?'mine':''}"><span>${i+1}. ${esc(p.name)}</span><b>${p.score||0}</b></li>`).join('')}</ol>`;
+}
+function render(){
+  if(!room.players?.[me]){home('יצאת מהחדר');return}
+  const ph=room.phase;
+  cancelAnimationFrame(raf);
+  let h=header();
+  if(ph==='lobby')h+=lobby();
+  else if(ph==='q')h+=question();
+  else if(ph==='reveal')h+=revealView();
+  else if(ph==='end')h+=endView();
+  else if(ph==='clue')h+=clueView();
+  else if(ph==='vote')h+=voteView();
+  else if(ph==='sres')h+=spyResView();
+  const keep={};['clue','guess'].forEach(id=>{const e=$('#'+id);if(e)keep[id]=[e.value,document.activeElement===e]});
+  app.innerHTML=h;bind();
+  for(const id in keep){const e=$('#'+id);if(e){e.value=keep[id][0];if(keep[id][1])e.focus()}}
+  if(ph==='q')tick();
+}
+function lobby(){
+  const ps=players();
+  return `<div class="card" style="text-align:center"><p style="margin:0;font-weight:600">קוד החדר</p><div class="code">${esc(code)}</div>
+  <p class="small" style="margin:6px 0 0">כל אחת נכנסת לקישור ומקלידה את הקוד הזה</p></div>
+  <h2>מחוברות: ${ps.length}</h2><div class="chips">${ps.map(p=>`<span class="chip" style="background:${colorOf(p.id)}">${esc(p.name)}</span>`).join('')}</div>
+  ${isHost()?`<button class="big" id="hQuiz">התחילי טריוויה ⚡</button><button class="big alt" id="hSpy" ${ps.length<3?'disabled':''}>התחילי "מי המתחזה?" 🕵️</button>
+  ${ps.length<3?'<p class="small">למשחק המתחזה צריך לפחות 3 בנות.</p>':''}
+  ${ps.some(p=>p.score)?`<button class="ghost" id="hReset" style="margin-top:14px;width:100%">איפוס הניקוד</button>`:''}`
+  :`<p class="wait" style="margin-top:24px">מחכות שהמארחת תתחיל... 🍓</p>`}
+  ${ps.some(p=>p.score)?`<h2 style="margin-top:20px">ניקוד</h2>${board()}`:''}`;
+}
+function question(){
+  const q=room.q,my=room.ans?.[me],n=players().length,a=Object.keys(room.ans||{}).length;
+  const tag=q.type==='t'?'טריוויה':q.type==='m'?'רוב קובע: מי שבוחרת כמו רוב הבנות מקבלת נקודות':'מי מאיתנו? מי שבוחרת כמו הרוב מקבלת נקודות';
+  return `<div class="top"><span>שאלה ${room.i+1} מתוך ${room.qs.length}</span><span>ענו ${a}/${n}</span></div>
+  <span class="badge">${tag}</span><div class="timer"><i id="bar"></i></div>
+  <div class="q">${esc(q.text)}</div>
+  <div class="ans ${q.type==='w'?'names':''} ${my?'locked':''}">${q.opts.map((o,i)=>`<button data-a="${i}" class="${my&&my.a===i?'pick':''}" style="background:${COLORS[i%COLORS.length]}">${esc(o)}</button>`).join('')}</div>
+  ${my?`<p class="wait">ענית! מחכות לכולן...</p>`:''}
+  ${isHost()?`<button class="ghost" id="hEnd" style="width:100%;margin-top:16px">לסיים את הזמן עכשיו</button>`:''}`;
+}
+function tick(){const b=$('#bar');if(!b||room.phase!=='q')return;const left=Math.max(0,(room.q.endsAt-D.now())/DUR);b.style.transform=`scaleX(${Math.min(1,left)})`;raf=requestAnimationFrame(tick)}
+function revealView(){
+  const q=room.q,res=room.res||{},ans=room.ans||{},tot=Object.keys(ans).length||1,my=ans[me];
+  const p=res.pts?.[me]||0;
+  let msg=!my?'לא ענית בזמן 😴':p?`+${p} 🎉`:q.type==='t'?'לא נכון הפעם':'לא היית ברוב';
+  const rows=q.opts.map((o,i)=>{const who=Object.keys(ans).filter(id=>ans[id].a===i);
+    const good=q.type==='t'?i===q.right:(res.max>0&&res.counts?.[i]===res.max);
+    return `<div class="opt ${good?'':'no'}" style="background:${COLORS[i%COLORS.length]}"><div class="bar" style="transform:scaleX(${who.length/tot})"></div>
+    <div class="in"><span>${good?(q.type==='t'?'✓ ':'👑 '):''}${esc(o)}</span><span>${who.length}</span></div>
+    ${who.length?`<div class="who">${who.map(id=>`<span>${esc(nameOf(id))}</span>`).join('')}</div>`:''}</div>`}).join('');
+  return `<div class="q" style="margin-bottom:6px">${esc(q.text)}</div><div class="me pop">${msg}</div>${rows}
+  <h2>טבלת ניקוד</h2>${board(5)}
+  ${isHost()?`<button class="big" id="hNext">${room.i+1<room.qs.length?'שאלה הבאה ←':'לתוצאות הסופיות 🏆'}</button>`:'<p class="wait">המארחת תעביר לשאלה הבאה</p>'}`;
+}
+function endView(){
+  const ps=players().sort((a,b)=>(b.score||0)-(a.score||0)),t=ps.slice(0,3);
+  const pod=[t[1],t[0],t[2]].map((p,k)=>p?`<div><div>${esc(p.name)}</div><div>${p.score||0}</div><div class="col" style="height:${[90,130,65][k]}px;background:${['#2b7de9','#ff3d7f','#ff8a1f'][k]}">${[2,1,3][k]}</div></div>`:'<div></div>').join('');
+  return `<h1 style="text-align:center">🏆 ${esc(t[0]?.name||'')} ניצחה!</h1><div class="pod">${pod}</div>${board()}
+  ${isHost()?`<button class="big" id="hLobby">חזרה ללובי</button>`:''}`;
+}
+function clueView(){
+  const s=room.spy,mine=s.clues?.[me],imp=s.imp===me,done=Object.keys(s.clues||{});
+  return `<h2>מי המתחזה? סיבוב ${s.n}</h2>
+  <button class="secret" id="peek">${peek?(imp?`<span>את המתחזה! 🤫</span><span class="w">צבע: ${esc(s.color)}</span><span>את לא יודעת מה המאכל. תכתבי רמז שישתלב.</span>`:`<span>המאכל הסודי</span><span class="w">${esc(s.food)}</span><span>צבע: ${esc(s.color)}</span>`):'<span class="w" style="font-size:28px">לחצי כדי לראות בסוד</span>'}</button>
+  <div class="card" style="margin-top:14px">${mine?`<p style="margin:0">הרמז שלך: <b>${esc(mine)}</b></p><p class="small">מחכות לכולן...</p>`:
+  `<label for="clue">רמז של מילה אחת על המאכל</label><input type="text" id="clue" maxlength="20" autocomplete="off"><p class="small">לא מילה שמסגירה מיד! שהמתחזה לא תבין.</p><button class="big" id="sendClue">שליחה</button>`}</div>
+  <p>שלחו רמז: ${done.map(id=>`<span class="chip s" style="background:${colorOf(id)}">${esc(nameOf(id))}</span>`).join(' ')||'עוד אף אחת'}</p>
+  ${isHost()?`<button class="ghost" id="hToVote" style="width:100%">לעבור להצבעה עכשיו</button>`:''}`;
+}
+function clues(){const s=room.spy;return players().map(p=>`<div class="clue"><span><span class="chip s" style="background:${colorOf(p.id)}">${esc(p.name)}</span></span><b>${esc(s.clues?.[p.id]||'—')}</b></div>`).join('')}
+function voteView(){
+  const s=room.spy,my=s.votes?.[me],n=Object.keys(s.votes||{}).length;
+  return `<h2>הרמזים</h2>${clues()}<h2>מי המתחזה?</h2>
+  <div class="ans names ${my?'locked':''}">${players().filter(p=>p.id!==me).map(p=>`<button data-v="${p.id}" class="${my===p.id?'pick':''}" style="background:${colorOf(p.id)}">${esc(p.name)}</button>`).join('')}</div>
+  <p class="wait">הצביעו ${n}/${players().length}</p>
+  ${isHost()?`<button class="ghost" id="hRes" style="width:100%">לסיים הצבעה עכשיו</button>`:''}`;
+}
+function spyResView(){
+  const s=room.spy,tally=s.tally||{},votes=s.votes||{},imp=s.imp===me;
+  const rows=players().sort((a,b)=>(tally[b.id]||0)-(tally[a.id]||0)).map(p=>{const who=Object.keys(votes).filter(v=>votes[v]===p.id);
+    return `<div class="opt ${p.id===s.imp?'':'no'}" style="background:${colorOf(p.id)}"><div class="in"><span>${p.id===s.imp?'🕵️ ':''}${esc(p.name)}</span><span>${who.length}</span></div>
+    ${who.length?`<div class="who">${who.map(id=>`<span>${esc(nameOf(id))}</span>`).join('')}</div>`:''}</div>`}).join('');
+  let g='';
+  if(s.caught){
+    if(s.guess==null)g=imp?`<div class="card"><label for="guess">תפסו אותך! נחשי מה המאכל וקבלי 300 נקודות</label><input type="text" id="guess" maxlength="20" autocomplete="off"><button class="big" id="sendGuess">ניחוש</button></div>`:`<p class="wait">${esc(nameOf(s.imp))} מנסה לנחש את המאכל...</p>`;
+    else g=`<div class="me pop">${esc(nameOf(s.imp))} ניחשה "${esc(s.guess)}": ${s.guessOk==null?'...':s.guessOk?'נכון! 😱 +300':'לא נכון!'}</div>`;
+  }
+  return `<div class="me pop">${s.caught?'תפסתן את המתחזה! 🎉':'המתחזה ברחה! 🏃‍♀️'}</div>
+  <p style="text-align:center;font-size:20px">המתחזה הייתה <b>${esc(nameOf(s.imp))}</b> והמאכל היה <b>${esc(s.food)}</b> (${esc(s.color)})</p>
+  ${g}<h2>מי הצביעה למי</h2>${rows}<h2>ניקוד</h2>${board()}
+  ${isHost()?`<button class="big alt" id="hSpy">סיבוב נוסף 🕵️</button><button class="ghost" id="hLobby" style="width:100%;margin-top:12px">חזרה ללובי</button>`:''}`;
+}
+function bind(){
+  const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
+  on('leave',()=>{if(isHost()&&!confirmLeave())return;D.put(R('players/'+me),null);home()});
+  on('hQuiz',startQuiz);on('hSpy',()=>{peek=false;startSpy()});on('hReset',()=>toLobby(true));
+  on('hEnd',reveal);on('hNext',nextQ);on('hLobby',()=>toLobby(false));on('hToVote',()=>D.patch(R(),{phase:'vote'}));on('hRes',spyResult);
+  on('peek',()=>{peek=!peek;render()});
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(room.ans?.[me])return;D.put(R('ans/'+me),{a:+b.dataset.a,at:D.now()})});
+  document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(room.spy?.votes?.[me])return;D.put(R('spy/votes/'+me),b.dataset.v)});
+  on('sendClue',()=>{const v=$('#clue').value.trim();if(v)D.put(R('spy/clues/'+me),v)});
+  on('sendGuess',()=>{const v=$('#guess').value.trim();if(v)D.put(R('spy/guess'),v)});
+  ['clue','guess'].forEach(id=>{const e=$('#'+id);if(e)e.onkeydown=ev=>{if(ev.key==='Enter')$(id==='clue'?'#sendClue':'#sendGuess').click()}});
+}
+let leaveArmed=0;
+function confirmLeave(){if(Date.now()-leaveArmed<3000)return true;leaveArmed=Date.now();const b=$('#leave');if(b)b.textContent='בטוחה? את המארחת';return false}
+
+initDB().then(()=>{const last=ls.get('mg-last');if(last?.code&&ls.get('mg-'+last.code))D.get(`rooms/${last.code}/players/${ls.get('mg-'+last.code).id}`).then(p=>p?enter(last.code,last.name):home()).catch(()=>home());else home()})
+.catch(e=>{app.innerHTML='<h1>אופס</h1><p>לא הצלחנו להתחבר. בדקי שיש אינטרנט ונסי לרענן.</p>'});
+</script>
+</body>
+</html>
