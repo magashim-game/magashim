@@ -325,7 +325,7 @@ const colorOf=id=>{const ids=Object.keys(room?.players||{}).sort();return COLORS
 
 function home(msg){
   if(unsub){unsub();unsub=null}code=null;room=null;
-  const last=ls.get('mg-last')||{};
+  const last=ls.get('mg-last')||{},qroom=new URLSearchParams(location.search).get('room');if(qroom)last.code=qroom;
   app.innerHTML=`<h1>משחקי המגשים</h1>
   <p class="sub">טריוויה ושני משחקי מתחזה, כל אחת מהטלפון שלה, וכולן רואות מה כל אחת בחרה.</p>
   <div class="card">
@@ -475,7 +475,7 @@ function render(){
 function lobby(){
   const ps=players();
   return `<div class="card" style="text-align:center"><p style="margin:0;font-weight:600">קוד החדר</p><div class="code">${esc(code)}</div>
-  <p class="small" style="margin:6px 0 0">כל אחת נכנסת לקישור ומקלידה את הקוד הזה</p></div>
+  <p class="small" style="margin:6px 0 0">כל אחת נכנסת לאתר ומקלידה את הקוד הזה</p></div>
   <h2>מחוברות: ${ps.length}</h2><div class="chips">${ps.map(p=>`<span class="chip" style="background:${colorOf(p.id)}">${esc(p.name)}</span>`).join('')}</div>
   ${isHost()?`<button class="big" id="hQuiz">התחילי טריוויה ⚡</button><button class="big alt2" id="hOdd" ${ps.length<3?'disabled':''}>המתחזה: שאלה אחרת 🤔</button><button class="big alt" id="hSpy" ${ps.length<3?'disabled':''}>המתחזה: מאכל סודי 🕵️</button>
   ${ps.length<3?'<p class="small">למשחקי המתחזה צריך לפחות 3 בנות.</p>':''}
@@ -541,7 +541,7 @@ function spyResView(){
     else g=`<div class="me pop">${esc(nameOf(s.imp))} ניחשה "${esc(s.guess)}": ${s.guessOk==null?'...':s.guessOk?'נכון! 😱 +300':'לא נכון!'}</div>`;
   }
   return `<div class="me pop">${s.caught?'תפסתן את המתחזה! 🎉':'המתחזה ברחה! 🏃‍♀️'}</div>
-  <p style="text-align:center;font-size:20px">המתחזה הייתה <b>${esc(nameOf(s.imp))}</b> והמאכל היה <b>${esc(s.food)}</b> (${esc(s.color)})</p>
+  <p style="text-align:center;font-size:20px">המתחזה הייתה <b>${esc(nameOf(s.imp))}</b>${s.caught&&s.guess==null?'<br><span class="small">המאכל ייחשף אחרי שהיא תנחש 🤫</span>':` והמאכל היה <b>${esc(s.food)}</b> (${esc(s.color)})`}</p>
   ${g}<h2>מי הצביעה למי</h2>${rows}<h2>ניקוד</h2>${board()}
   ${isHost()?`<button class="big alt" id="hSpy">סיבוב נוסף 🕵️</button><button class="ghost" id="hLobby" style="width:100%;margin-top:12px">חזרה ללובי</button>`:''}`;
 }
@@ -599,7 +599,7 @@ function bind(){
 let leaveArmed=0;
 function confirmLeave(){if(Date.now()-leaveArmed<3000)return true;leaveArmed=Date.now();const b=$('#leave');if(b)b.textContent='בטוחה? את המארחת';return false}
 
-initDB().then(()=>{const last=ls.get('mg-last');if(last?.code&&ls.get('mg-'+last.code))D.get(`rooms/${last.code}/players/${ls.get('mg-'+last.code).id}`).then(p=>p?enter(last.code,last.name):home()).catch(()=>home());else home()})
+initDB().then(()=>{const last=ls.get('mg-last'),qroom=new URLSearchParams(location.search).get('room');if(qroom&&last?.code!==qroom){home();return}if(last?.code&&ls.get('mg-'+last.code))D.get(`rooms/${last.code}/players/${ls.get('mg-'+last.code).id}`).then(p=>p?enter(last.code,last.name):home()).catch(()=>home());else home()})
 .catch(e=>{app.innerHTML='<h1>אופס</h1><p>לא הצלחנו להתחבר. בדקי שיש אינטרנט ונסי לרענן.</p>'});
 </script>
 </body>
