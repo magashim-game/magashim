@@ -221,6 +221,59 @@ const BANK=[
  ['w','מי הכי סביר שתנחש מה יש באוכל רק מהריח?'],
  ['w','מי הכי סביר שתאכל עם צ׳ופסטיקס הכי טוב?'],
  ['w','מי הכי סביר שתחביא ממתקים בחדר?'],
+ ['w','מי הכי חופרת בקבוצה?'],
+ ['w','מי שולחת הכי הרבה סטיקרים?'],
+ ['w','מי עונה בקבוצה הכי מאוחר?'],
+ ['w','מי שולחת את ההקלטות הקוליות הכי ארוכות?'],
+ ['w','מי כותבת את ה"חחחחחח" הכי ארוך?'],
+ ['w','מי הכי סביר שתשלח הודעה לקבוצה הלא נכונה?'],
+ ['w','מי הכי סביר שתכתוב "מה קורה?" ותיעלם?'],
+ ['w','מי הכי סביר שתעלה סטורי מהערב הזה?'],
+ ['w','מי הכי סביר שתקרא את ההודעה ולא תענה?'],
+ ['w','מי הכי סביר שתהיה הראשונה לענות בקבוצה?'],
+];
+/* odd-question pairs: [question A, question B, options or null = names of the girls] */
+const PAIRS=[
+ ['כמה שעות ביום את בטלפון?','כמה שעות את ישנה בלילה?',['1–2','3–5','6–8','9 ומעלה']],
+ ['מה המקצוע הכי אהוב עלייך?','מה המקצוע הכי קשה לך?',['מתמטיקה','אנגלית','ספורט','מדעים','תנ״ך','אומנות']],
+ ['איזה מקצוע היית מבטלת?','באיזה מקצוע את הכי טובה?',['מתמטיקה','אנגלית','ספורט','מדעים','תנ״ך','היסטוריה']],
+ ['כמה חברות טובות יש לך?','כמה אחים ואחיות יש לך?',['0','1','2','3','4 ומעלה']],
+ ['באיזו שעה את הולכת לישון ביום רגיל?','באיזו שעה את הולכת לישון בסופ״ש?',['21:00','22:00','23:00','חצות ואחרי']],
+ ['איזו אפליקציה את הכי פותחת?','איזו אפליקציה הכי מעצבנת אותך?',['טיקטוק','וואטסאפ','אינסטגרם','יוטיוב','משחקים']],
+ ['מה הכי כיף בהפסקה?','מה הכי מעצבן בהפסקה?',['לדבר עם חברות','לאכול','הקנטינה','הטלפון','הצלצול']],
+ ['כמה זמן לוקח לך להתארגן בבוקר?','כמה זמן לוקח לך להכין שיעורי בית?',['5 דקות','רבע שעה','חצי שעה','שעה ומעלה']],
+ ['כמה הודעות את שולחת ביום?','כמה פעמים ביום את אוכלת?',['1–3','4–10','10–50','יותר מ-50']],
+ ['מה היית לוקחת לאי בודד?','מה תמיד יש לך בתיק?',['טלפון','ממתקים','מטען','אוזניות','בקבוק מים']],
+ ['איזה חג הכי כיף?','באיזה חג אוכלים הכי טעים?',['פסח','ראש השנה','חנוכה','פורים','סוכות']],
+ ['איזה ציון היית נותנת ליום שלך היום?','איזה ציון היית נותנת לאוכל הערב?',['5','6','7','8','9','10']],
+ ['לאיזו מדינה היית טסה מחר?','באיזו מדינה היית רוצה לגור?',['ארצות הברית','יפן','איטליה','יוון','צרפת']],
+ ['איזו חיה היית רוצה בבית?','איזו חיה הכי מפחידה אותך?',['כלב','חתול','עכביש','נחש','ארנב','סוס']],
+ ['מה הכי כיף לעשות בסופ״ש?','מה הכי משעמם לעשות בסופ״ש?',['לישון','לצאת עם חברות','לראות סדרות','לשחק בטלפון','ארוחה משפחתית']],
+ ['כמה שעות בשבוע את עושה ספורט?','כמה שעות בשבוע את רואה סדרות?',['0','1–2','3–5','6 ומעלה']],
+ ['כמה כסף היית מוציאה על נעליים?','כמה כסף היית מוציאה על מסיבת יום הולדת?',['50 ₪','200 ₪','500 ₪','1,000 ₪ ומעלה']],
+ ['מה היית רוצה להיות כשתגדלי?','מה העבודה הכי משעממת בעולם?',['רופאה','שחקנית','מורה','עורכת דין','יוטיוברית','שפית']],
+ ['איזה צבע הכי מתאים לך?','איזה צבע בחיים לא היית לובשת?',['שחור','ורוד','צהוב','ירוק','לבן','כתום']],
+ ['מה הכי מביך שיכול לקרות בכיתה?','מה הכי מצחיק שיכול לקרות בכיתה?',['ליפול','שהטלפון מצלצל','שהמורה שואלת אותך שאלה','לגהק','צחוק שלא נעצר']],
+ ['מה הכי חשוב במורה טובה?','מה הכי חשוב בחברה טובה?',['שתהיה מצחיקה','שתהיה הוגנת','שתקשיב','שתסביר טוב','שתהיה נחמדה']],
+ ['מה הכי היית רוצה לקבל ליום הולדת?','על מה היית מוציאה 100 ₪?',['בגדים','טלפון חדש','ממתקים','איפור','כרטיס להופעה','ספר']],
+ ['כמה פעמים ביום את מסתכלת במראה?','כמה פעמים ביום את פותחת את המקרר?',['1–2','3–5','6–10','הרבה!']],
+ ['באיזה גיל קיבלת טלפון ראשון?','באיזה גיל תקבלי רישיון נהיגה?',['8','10','12','17','18']],
+ ['כמה פעמים את מחליפה בגדים לפני שיוצאים?','כמה צלחות היית אוכלת במזנון חופשי?',['1','2','3','4','5 ומעלה']],
+ ['מה את הכי אוהבת בבית הספר?','מה הכי מעצבן בבית הספר?',['החברות','ההפסקות','המורות','הטיולים','המבחנים']],
+ ['כמה זמן את יכולה בלי טלפון?','כמה זמן את יכולה בלי לדבר?',['שעה','יום','שבוע','לא יכולה בכלל']],
+ ['מה הכי כיף בטיול שנתי?','מה הכי קשה בטיול שנתי?',['ללון בחוץ','ההליכה','האוכל','הלילה בחדר','האוטובוס']],
+ ['מי הכי מצחיקה פה?','מי הכי סביר שתהיה מפורסמת?',null],
+ ['מי הכי סביר שתאחר לבית ספר?','מי הכי סביר שתשכח שיעורי בית?',null],
+ ['מי הכי טובה בבישול פה?','מי הכי ספורטיבית פה?',null],
+ ['מי שולחת הכי הרבה הודעות?','מי הכי סביר שתנצח בוויכוח?',null],
+ ['מי הכי סביר שתהיה ראש הממשלה?','מי הכי סביר שתהיה מורה?',null],
+ ['מי הכי סביר שתבכה בסרט?','מי הכי סביר שתצרח ברכבת הרים?',null],
+ ['מי הכי סביר שתעזור לחברה בצרה?','מי הכי סביר שתשמור סוד?',null],
+ ['מי הכי סביר שתהיה זמרת?','מי הכי סביר שתהיה רקדנית?',null],
+ ['מי הכי חופרת בקבוצה?','מי הכי סביר שתעלה סטורי כל יום?',null],
+ ['מי שולחת הכי הרבה סטיקרים?','מי שולחת הכי הרבה הקלטות קוליות?',null],
+ ['מי עונה הכי מהר בקבוצה?','מי הכי סביר שתהיה ערה הכי מאוחר?',null],
+ ['מי הכי סביר שתשלח הודעה לקבוצה הלא נכונה?','מי הכי סביר שתשכח את הטלפון בבית?',null]
 ];
 const FOODS=[['אדום',['תות','עגבנייה','אבטיח','דובדבן','רימון','פטל']],['כתום',['גזר','תפוז','דלעת','מנגו','משמש','בטטה']],['צהוב',['בננה','לימון','תירס','אננס','חביתה','צ׳יפס']],['ירוק',['מלפפון','אבוקדו','קיווי','ברוקולי','אפונה','חסה']],['סגול',['חציל','שזיף','אוכמניות','כרוב סגול','ענבים','סלק']],['ורוד',['צמר גפן מתוק','גלידת תות','מרשמלו','סלמון','פיטאיה','מילקשייק']],['חום',['שוקולד','תמר','קפה','עוגיות','קקאו','אגוזים']],['לבן',['אורז','כרובית','קוקוס','חלב','פיתה','שום']]];
 
@@ -274,7 +327,7 @@ function home(msg){
   if(unsub){unsub();unsub=null}code=null;room=null;
   const last=ls.get('mg-last')||{};
   app.innerHTML=`<h1>משחקי המגשים</h1>
-  <p class="sub">טריוויה ומשחק מתחזה, כל אחת מהטלפון שלה, וכולן רואות מה כל אחת בחרה.</p>
+  <p class="sub">טריוויה ושני משחקי מתחזה, כל אחת מהטלפון שלה, וכולן רואות מה כל אחת בחרה.</p>
   <div class="card">
     <div class="field"><label for="nm">השם שלך</label><input type="text" id="nm" maxlength="12" autocomplete="off" value="${esc(last.name||'')}"></div>
     <div class="field"><label for="cd">קוד החדר</label><input type="tel" id="cd" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="4 ספרות" value="${esc(last.code||'')}"></div>
@@ -317,7 +370,7 @@ function buildQuiz(){
   const pools=Object.fromEntries(out),qs=pat.map(t=>pools[t].pop());
   qs.forEach(i=>used.add(i));return{qs,used:[...used]};
 }
-function startQuiz(){const {qs,used}=buildQuiz();D.patch(R(),{mode:'quiz',qs,used,spy:null});startQ(0,qs)}
+function startQuiz(){const {qs,used}=buildQuiz();D.patch(R(),{mode:'quiz',qs,used,spy:null,odd:null});startQ(0,qs)}
 function startQ(i,qs){
   const b=BANK[(qs||room.qs)[i]];let q;
   if(b[0]==='w'){const ps=shuffle(players());q={type:'w',text:b[1],opts:ps.map(p=>p.name),ids:ps.map(p=>p.id)}}
@@ -337,12 +390,12 @@ function reveal(){
   D.patch(R(),{...up,phase:'reveal',res:{counts,max,pts}});
 }
 function nextQ(){const i=room.i+1;if(i<room.qs.length)startQ(i);else D.patch(R(),{phase:'end'})}
-function toLobby(reset){const up={phase:'lobby',q:null,ans:null,res:null,spy:null};if(reset)players().forEach(p=>up[`players/${p.id}/score`]=0);D.patch(R(),up)}
+function toLobby(reset){const up={phase:'lobby',q:null,ans:null,res:null,spy:null,odd:null};if(reset)players().forEach(p=>up[`players/${p.id}/score`]=0);D.patch(R(),up)}
 function startSpy(){
   const ps=players(),all=FOODS.flatMap(([c,l])=>l.map(f=>c+'|'+f));let uf=room.usedFoods||[];
   let free=all.filter(x=>!uf.includes(x));if(!free.length){uf=[];free=all}
   const [color,food]=rand(free).split('|');
-  D.patch(R(),{mode:'spy',phase:'clue',q:null,ans:null,res:null,usedFoods:[...uf,color+'|'+food],spy:{food,color,imp:rand(ps).id,n:(room.spy?.n||0)+1}});
+  D.patch(R(),{mode:'spy',phase:'clue',q:null,ans:null,res:null,odd:null,usedFoods:[...uf,color+'|'+food],spy:{food,color,imp:rand(ps).id,n:(room.spy?.n||0)+1}});
 }
 function spyResult(){
   if(room.phase!=='vote')return;
@@ -354,6 +407,23 @@ function spyResult(){
   if(caught){for(const v in votes)if(votes[v]===s.imp)add(v,300)}else add(s.imp,500);
   D.patch(R(),{...up,phase:'sres','spy/caught':caught,'spy/tally':tally});
 }
+function startOdd(){
+  const ps=players();let used=room.usedOdd||[];let free=PAIRS.map((_,i)=>i).filter(i=>!used.includes(i));
+  if(!free.length){used=[];free=PAIRS.map((_,i)=>i)}
+  const k=rand(free),[a,b,o]=PAIRS[k],swap=Math.random()<.5,sh=shuffle(ps);
+  D.patch(R(),{mode:'odd',phase:'oq',q:null,ans:null,res:null,spy:null,usedOdd:[...used,k],
+    odd:{real:swap?b:a,fake:swap?a:b,opts:o||sh.map(p=>p.name),ids:o?null:sh.map(p=>p.id),imp:rand(ps).id,n:(room.odd?.n||0)+1}});
+}
+function oddResult(){
+  if(room.phase!=='ovote')return;
+  const s=room.odd,votes=s.votes||{},tally={};
+  for(const v in votes)tally[votes[v]]=(tally[votes[v]]||0)+1;
+  const max=Math.max(0,...Object.values(tally)),tops=Object.keys(tally).filter(k=>tally[k]===max);
+  const caught=tops.length===1&&tops[0]===s.imp,up={};
+  const add=(id,p)=>{if(room.players[id])up[`players/${id}/score`]=(up[`players/${id}/score`]??(room.players[id].score||0))+p};
+  if(caught){for(const v in votes)if(votes[v]===s.imp)add(v,300)}else add(s.imp,500);
+  D.patch(R(),{...up,phase:'ores','odd/caught':caught,'odd/tally':tally});
+}
 function hostLoop(){
   clearInterval(hostTick);
   hostTick=setInterval(()=>{
@@ -362,6 +432,8 @@ function hostLoop(){
     if(room.phase==='q'){const a=Object.keys(room.ans||{}).length;if(D.now()>=room.q.endsAt||a>=n)reveal()}
     if(room.phase==='clue'&&Object.keys(room.spy?.clues||{}).length>=n)D.patch(R(),{phase:'vote'});
     if(room.phase==='vote'&&Object.keys(room.spy?.votes||{}).length>=n)spyResult();
+    if(room.phase==='oq'&&Object.keys(room.odd?.ans||{}).length>=n)D.patch(R(),{phase:'ovote'});
+    if(room.phase==='ovote'&&Object.keys(room.odd?.votes||{}).length>=n)oddResult();
     if(room.phase==='sres'&&room.spy?.guess!=null&&room.spy.guessOk==null){
       const ok=norm(room.spy.guess)===norm(room.spy.food),up={'spy/guessOk':ok};
       if(ok&&room.players[room.spy.imp])up[`players/${room.spy.imp}/score`]=(room.players[room.spy.imp].score||0)+300;
@@ -392,6 +464,9 @@ function render(){
   else if(ph==='clue')h+=clueView();
   else if(ph==='vote')h+=voteView();
   else if(ph==='sres')h+=spyResView();
+  else if(ph==='oq')h+=oddQView();
+  else if(ph==='ovote')h+=oddVoteView();
+  else if(ph==='ores')h+=oddResView();
   const keep={};['clue','guess'].forEach(id=>{const e=$('#'+id);if(e)keep[id]=[e.value,document.activeElement===e]});
   app.innerHTML=h;bind();
   for(const id in keep){const e=$('#'+id);if(e){e.value=keep[id][0];if(keep[id][1])e.focus()}}
@@ -402,8 +477,8 @@ function lobby(){
   return `<div class="card" style="text-align:center"><p style="margin:0;font-weight:600">קוד החדר</p><div class="code">${esc(code)}</div>
   <p class="small" style="margin:6px 0 0">כל אחת נכנסת לקישור ומקלידה את הקוד הזה</p></div>
   <h2>מחוברות: ${ps.length}</h2><div class="chips">${ps.map(p=>`<span class="chip" style="background:${colorOf(p.id)}">${esc(p.name)}</span>`).join('')}</div>
-  ${isHost()?`<button class="big" id="hQuiz">התחילי טריוויה ⚡</button><button class="big alt" id="hSpy" ${ps.length<3?'disabled':''}>התחילי "מי המתחזה?" 🕵️</button>
-  ${ps.length<3?'<p class="small">למשחק המתחזה צריך לפחות 3 בנות.</p>':''}
+  ${isHost()?`<button class="big" id="hQuiz">התחילי טריוויה ⚡</button><button class="big alt2" id="hOdd" ${ps.length<3?'disabled':''}>המתחזה: שאלה אחרת 🤔</button><button class="big alt" id="hSpy" ${ps.length<3?'disabled':''}>המתחזה: מאכל סודי 🕵️</button>
+  ${ps.length<3?'<p class="small">למשחקי המתחזה צריך לפחות 3 בנות.</p>':''}
   ${ps.some(p=>p.score)?`<button class="ghost" id="hReset" style="margin-top:14px;width:100%">איפוס הניקוד</button>`:''}`
   :`<p class="wait" style="margin-top:24px">מחכות שהמארחת תתחיל... 🍓</p>`}
   ${ps.some(p=>p.score)?`<h2 style="margin-top:20px">ניקוד</h2>${board()}`:''}`;
@@ -470,13 +545,52 @@ function spyResView(){
   ${g}<h2>מי הצביעה למי</h2>${rows}<h2>ניקוד</h2>${board()}
   ${isHost()?`<button class="big alt" id="hSpy">סיבוב נוסף 🕵️</button><button class="ghost" id="hLobby" style="width:100%;margin-top:12px">חזרה ללובי</button>`:''}`;
 }
+function oddQView(){
+  const s=room.odd,my=s.ans?.[me],imp=s.imp===me,done=Object.keys(s.ans||{});
+  return `<h2>מי המתחזה? סיבוב ${s.n}</h2>
+  <p class="small" style="margin-top:-6px">לאחת מכן יש שאלה קצת אחרת, והיא לא יודעת שזו היא. אולי זו את? 🤫 תסתירי את המסך!</p>
+  <div class="card" style="background:#2a1630;color:#fff;border:0"><div class="q" style="margin:0">${esc(imp?s.fake:s.real)}</div></div>
+  <div class="ans ${s.ids?'names':''} ${my!=null?'locked':''}">${s.opts.map((o,i)=>`<button data-o="${i}" class="${my===i?'pick':''}" style="background:${COLORS[i%COLORS.length]}">${esc(o)}</button>`).join('')}</div>
+  <p class="wait">${my!=null?'ענית! מחכות לכולן...':''}</p>
+  <p>ענו: ${done.map(id=>`<span class="chip s" style="background:${colorOf(id)}">${esc(nameOf(id))}</span>`).join(' ')||'עוד אף אחת'}</p>
+  ${isHost()?`<button class="ghost" id="hOddVote" style="width:100%">לעבור להצבעה עכשיו</button>`:''}`;
+}
+function oddAnswers(){
+  const s=room.odd,ans=s.ans||{},tot=Object.keys(ans).length||1;
+  return s.opts.map((o,i)=>{const who=Object.keys(ans).filter(id=>ans[id]===i);if(!who.length)return'';
+    return `<div class="opt" style="background:${COLORS[i%COLORS.length]}"><div class="bar" style="transform:scaleX(${who.length/tot})"></div>
+    <div class="in"><span>${esc(o)}</span><span>${who.length}</span></div><div class="who">${who.map(id=>`<span>${esc(nameOf(id))}</span>`).join('')}</div></div>`}).join('');
+}
+function oddVoteView(){
+  const s=room.odd,my=s.votes?.[me],n=Object.keys(s.votes||{}).length;
+  return `<p style="margin:0;font-weight:600">השאלה של רוב הבנות הייתה:</p><div class="q">${esc(s.real)}</div>
+  <h2>מה כל אחת ענתה</h2>${oddAnswers()}
+  <p class="small">היתה לך שאלה אחרת? עכשיו את יודעת שאת המתחזה. אל תסגירי את עצמך! 😉</p>
+  <h2>מי המתחזה?</h2>
+  <div class="ans names ${my?'locked':''}">${players().filter(p=>p.id!==me).map(p=>`<button data-ov="${p.id}" class="${my===p.id?'pick':''}" style="background:${colorOf(p.id)}">${esc(p.name)}</button>`).join('')}</div>
+  <p class="wait">הצביעו ${n}/${players().length}</p>
+  ${isHost()?`<button class="ghost" id="hOddRes" style="width:100%">לסיים הצבעה עכשיו</button>`:''}`;
+}
+function oddResView(){
+  const s=room.odd,tally=s.tally||{},votes=s.votes||{};
+  const rows=players().sort((a,b)=>(tally[b.id]||0)-(tally[a.id]||0)).map(p=>{const who=Object.keys(votes).filter(v=>votes[v]===p.id);
+    return `<div class="opt ${p.id===s.imp?'':'no'}" style="background:${colorOf(p.id)}"><div class="in"><span>${p.id===s.imp?'🕵️ ':''}${esc(p.name)}</span><span>${who.length}</span></div>
+    ${who.length?`<div class="who">${who.map(id=>`<span>${esc(nameOf(id))}</span>`).join('')}</div>`:''}</div>`}).join('');
+  return `<div class="me pop">${s.caught?'תפסתן את המתחזה! 🎉':'המתחזה ברחה! 🏃‍♀️'}</div>
+  <div class="card"><p style="margin:0">המתחזה הייתה <b>${esc(nameOf(s.imp))}</b> והשאלה שלה הייתה:</p><div class="q" style="margin:6px 0 0">${esc(s.fake)}</div>
+  <p class="small" style="margin:6px 0 0">והשאלה של כל השאר: ${esc(s.real)}</p></div>
+  <h2>התשובות</h2>${oddAnswers()}<h2>מי הצביעה למי</h2>${rows}<h2>ניקוד</h2>${board()}
+  ${isHost()?`<button class="big alt2" id="hOdd">סיבוב נוסף 🤔</button><button class="ghost" id="hLobby" style="width:100%;margin-top:12px">חזרה ללובי</button>`:''}`;
+}
 function bind(){
   const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
   on('leave',()=>{if(isHost()&&!confirmLeave())return;D.put(R('players/'+me),null);home()});
-  on('hQuiz',startQuiz);on('hSpy',()=>{peek=false;startSpy()});on('hReset',()=>toLobby(true));
+  on('hQuiz',startQuiz);on('hOdd',startOdd);on('hOddVote',()=>D.patch(R(),{phase:'ovote'}));on('hOddRes',oddResult);on('hSpy',()=>{peek=false;startSpy()});on('hReset',()=>toLobby(true));
   on('hEnd',reveal);on('hNext',nextQ);on('hLobby',()=>toLobby(false));on('hToVote',()=>D.patch(R(),{phase:'vote'}));on('hRes',spyResult);
   on('peek',()=>{peek=!peek;render()});
   document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(room.ans?.[me])return;D.put(R('ans/'+me),{a:+b.dataset.a,at:D.now()})});
+  document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(room.odd?.ans?.[me]!=null)return;D.put(R('odd/ans/'+me),+b.dataset.o)});
+  document.querySelectorAll('[data-ov]').forEach(b=>b.onclick=()=>{if(room.odd?.votes?.[me])return;D.put(R('odd/votes/'+me),b.dataset.ov)});
   document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(room.spy?.votes?.[me])return;D.put(R('spy/votes/'+me),b.dataset.v)});
   on('sendClue',()=>{const v=$('#clue').value.trim();if(v)D.put(R('spy/clues/'+me),v)});
   on('sendGuess',()=>{const v=$('#guess').value.trim();if(v)D.put(R('spy/guess'),v)});
