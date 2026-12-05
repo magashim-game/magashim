@@ -329,8 +329,8 @@ function home(msg){
   app.innerHTML=`<h1>משחקי המגשים</h1>
   <p class="sub">טריוויה ושני משחקי מתחזה, כל אחת מהטלפון שלה, וכולן רואות מה כל אחת בחרה.</p>
   <div class="card">
-    <div class="field"><label for="nm">השם שלך</label><input type="text" id="nm" maxlength="12" autocomplete="off" value="${esc(last.name||'')}"></div>
-    <div class="field"><label for="cd">קוד החדר</label><input type="tel" id="cd" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="4 ספרות" value="${esc(last.code||'')}"></div>
+    <div class="field"><label for="nm">השם שלך</label><input type="text" id="nm" maxlength="12" autocomplete="off" value=""></div>
+    <div class="field"><label for="cd">קוד החדר</label><input type="tel" id="cd" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="4 ספרות" value="${esc(qroom||'')}"></div>
     <p class="err" id="err">${esc(msg||'')}</p>
     <button class="big" id="join">הצטרפות למשחק</button>
   </div>
